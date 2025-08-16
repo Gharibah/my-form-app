@@ -1,3 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form Lab • Tech</title>
+
+  <!-- خط تقني -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#0f1020; --bg2:#14162b;
+      --card:rgba(255,255,255,.06);
+      --border:rgba(255,255,255,.14);
+      --accent:#7c4dff;  /* بنفسجي تقني */
+      --accent2:#00e5ff; /* سماوي نيون */
+      --text:#e6e8ff; --muted:#a7abd9; --bad:#ff6b6b; --good:#00d18f;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100dvh; display:grid; place-items:center;
+      background:
+        radial-gradient(1200px 600px at 80% -20%, rgba(124,77,255,.25), transparent 60%),
+        radial-gradient(1000px 500px at -10% 120%, rgba(0,229,255,.20), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      color:var(--text); font-family:'Cairo', system-ui;
+    }
+    .wrap{width:min(880px,92vw)}
+    header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .dot{
+      width:14px;height:14px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent2), var(--accent));
+      box-shadow:0 0 22px var(--accent2);
+    }
+    h1{margin:0;font-size:28px;letter-spacing:.5px}
+    .card{
+      border:1px solid var(--border); background:var(--card);
+      backdrop-filter: blur(10px); border-radius:16px; padding:22px;
+      box-shadow:0 10px 40px rgba(0,0,0,.35);
+      position:relative; overflow:hidden;
+    }
+    .card::before{
+      content:""; position:absolute; inset:-2px;
+      background:conic-gradient(from 180deg at 50% 50%, transparent 0 30%, rgba(124,77,255,.25) 35% 40%, transparent 45% 55%, rgba(0,229,255,.25) 60% 65%, transparent 70% 100%);
+      filter:blur(8px); animation:spin 6s linear infinite; opacity:.7; pointer-events:none;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    form{display:grid;grid-template-columns:1fr 1fr auto; gap:12px; align-items:end}
+    label{font-size:14px;color:var(--muted)}
+    input{
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border);
+      background:rgba(255,255,255,.04); color:var(--text); outline:none; font-size:15px;
+    }
+    input:focus{
+      border-color:var(--accent2); box-shadow:0 0 0 4px rgba(0,229,255,.12), 0 0 0 1px var(--accent2) inset;
+    }
+    button{
+      height:44px; padding:0 18px; border:none; border-radius:10px; cursor:pointer;
+      font-weight:700; letter-spacing:.3px; color:#0a0d14;
+      background:linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow:0 10px 20px rgba(0,229,255,.18), 0 6px 14px rgba(124,77,255,.18);
+      transition: transform .12s ease, filter .2s ease;
+    }
+    button:hover{transform:translateY(-1px)}
+    .hint{margin-top:6px; font-size:12px; color:var(--muted)}
+    .err{color:var(--bad); font-size:13px; margin-top:6px; min-height:18px}
+    .ok{color:var(--good); font-size:13px; margin-top:6px; min-height:18px}
+
+    .table{
+      margin-top:18px; border:1px solid var(--border); border-radius:12px; overflow:hidden;
+    }
+    table{width:100%; border-collapse:collapse; font-family:'JetBrains Mono', monospace;}
+    th, td{padding:12px 14px; border-bottom:1px solid var(--border)}
+    th{text-align:right; color:var(--muted); background:rgba(255,255,255,.03); font-weight:600}
+    tr:last-child td{border-bottom:none}
+    .tools{display:flex; gap:10px; margin-top:12px}
+    .ghost{
+      background:transparent; border:1px dashed var(--border); color:var(--muted);
+    }
+    .ghost:hover{filter:brightness(1.2)}
+    .toast{
+      position:fixed; bottom:18px; inset-inline:0; margin-inline:auto; width:fit-content;
+      padding:10px 14px; border-radius:12px; background:rgba(0,0,0,.55); color:#eafff7;
+      border:1px solid rgba(255,255,255,.18); opacity:0; transform:translateY(12px);
+      transition: .25s ease; pointer-events:none; font-size:14px;
+    }
+    .toast.
 show{opacity:1; transform:translateY(0)}
     footer{margin-top:18px; text-align:center; color:var(--muted); font-size:12px}
   </style>
@@ -113,3 +202,4 @@ show{opacity:1; transform:translateY(0)}
   </script>
 </body>
 </html>
+
