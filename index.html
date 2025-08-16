@@ -1,33 +1,114 @@
-<!DOCTYPE html>
-<html lang="ar">
-<head>
-  <meta charset="UTF-8">
-  <title>نموذج</title>
+show{opacity:1; transform:translateY(0)}
+    footer{margin-top:18px; text-align:center; color:var(--muted); font-size:12px}
+  </style>
 </head>
 <body>
-  <form id="form">
-    <input type="text" id="name" placeholder="الاسم" required><br><br>
-    <input type="date" id="date" required><br><br>
-    <button type="submit">إرسال</button>
-  </form>
+  <div class="wrap">
+    <header>
+      <span class="dot"></span>
+      <h1>Form Lab — منع التكرار (تقني)</h1>
+    </header>
+
+    <div class="card">
+      <form id="f">
+        <div>
+          <label for="name">الاسم</label>
+          <input id="name" type="text" placeholder="اكتبي الاسم" required />
+          <div id="nameMsg" class="err"></div>
+        </div>
+
+        <div>
+          <label for="date">التاريخ</label>
+          <input id="date" type="date" required />
+          <div id="dateMsg" class="err"></div>
+        </div>
+
+        <div>
+          <button type="submit">حفظ</button>
+          <div class="hint">يمنع تكرار الاسم أو التاريخ بالضبط.</div>
+        </div>
+      </form>
+
+      <div class="tools">
+        <button id="clear" class="ghost">مسح الكل</button>
+      </div>
+
+      <div class="table">
+        <table>
+          <thead><tr><th>#</th><th>الاسم</th><th>التاريخ</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="3" style="color:var(--muted);padding:20px">لا توجد بيانات بعد.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>نحو مستقبل أكثر ذكاءً ⚡</footer>
+  </div>
+
+  <div id="toast" class="toast">تم الحفظ ✅</div>
 
   <script>
-    const names = [];
-    const dates = [];
+    // تخزين محلي حتى بعد إعادة التحميل
+    const storeKey = "entries_v1";
+    const $ = (s) => document.querySelector(s);
 
-    document.getElementById("form").addEventListener("submit", function(e) {
-      e.preventDefault();
+    const state = {
+      list: load()
+    };
 
-      const name = document.getElementById("name").value.trim();
-      const date = document.getElementById("date").value;
+    function load(){
+      try{ return JSON.parse(localStorage.getItem(storeKey)) || []; }
+      catch{ return []; }
+    }
+    function save(){ localStorage.setItem(storeKey, JSON.stringify(state.list)); }
 
-      if (names.includes(name) || dates.includes(date)) {
+    function normalizeName(n){ return n.trim().replace(/\s+/g,' ').toLowerCase(); }
+
+    function render(){
+      const tb = $("#rows");
+      if(!state.list.length){
+        tb.innerHTML = <tr><td colspan="3" style="color:var(--muted);padding:20px">لا توجد بيانات بعد.</td></tr>;
         return;
       }
+      tb.innerHTML = state.list.map((it,i)=>`
+        <tr><td>${i+1}</td><td>${it.name}</td><td>${it.date}</td></tr>
+      `).join("");
+    }
 
-      names.push(name);
-      dates.push(date);
-      this.reset();
+    function toast(msg="تم", ms=1600){
+      const t = $("#toast");
+      t.textContent = msg; t.classList.add("show");
+      setTimeout(()=>t.classList.remove("show"), ms);
+    }
+
+    render();
+
+    $("#f").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const name = $("#name").value;
+      const date = $("#date").value;
+
+      $("#nameMsg").textContent = "";
+      $("#dateMsg").textContent = "";
+
+      if(!name || !date) return;
+
+      const nn = normalizeName(name);
+      const nameTaken = state.list.some(it => normalizeName(it.name) === nn);
+      const dateTaken = state.list.some(it => it.date === date);
+
+      if(nameTaken){ $("#nameMsg").textContent = "الاسم مُسجّل من قبل."; }
+      if(dateTaken){ $("#dateMsg").textContent = "التاريخ مُسجّل من قبل."; }
+      if(nameTaken || dateTaken) return;
+
+      state.list.push({ name: name.trim(), date });
+      save(); render(); toast("تم الحفظ ✅");
+      e.target.reset();
+    });
+
+    $("#clear").addEventListener("click", ()=>{
+      if(confirm("متأكدة؟ سيُمسح كل شيء")) {
+        state.list = []; save(); render(); toast("تم المسح 🗑️");
+      }
     });
   </script>
 </body>
